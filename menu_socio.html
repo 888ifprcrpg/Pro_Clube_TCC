@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Associado | ProClube+</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSS Local -->
+    <link rel="stylesheet" href="css/menu_socio.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR (HEADER) -->
+    <header>
+        <div class="header-brand">
+            <div class="brand-icon-box">
+                <i class="fa-solid fa-cube"></i>
+            </div>
+            <span class="brand-title">PORTAL DO ASSOCIADO</span>
+        </div>
+
+        <button class="btn-profile" onclick="window.location.href='perfil_socio.html'">
+            <i class="fa-solid fa-id-card"></i>
+            Meu Perfil
+        </button>
+    </header>
+
+    <main>
+        <!-- TELA PRINCIPAL -->
+        <div id="tela-principal">
+
+            <!-- ESPAÇOS PARA RESERVA -->
+            <section class="section-layer-spaces">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-landmark"></i>
+                        Reserva de Espaços
+                    </h2>
+                    
+                </div>
+
+                <div id="lista-espacos" class="grid-container">
+                    <p id="carregando-espacos" class="loading-state">A carregar espaços disponíveis...</p>
+                </div>
+            </section>
+
+            <!-- EVENTOS DO CLUBE -->
+            <section class="section-layer-events">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Próximos Eventos
+                    </h2>
+                </div>
+
+                <div id="lista-eventos" class="grid-container">
+                    <p id="carregando-eventos" class="loading-state">A carregar agenda de eventos...</p>
+                </div>
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="footer-container">
+                <div class="footer-content">
+                    <div class="footer-info">
+                        <h3><i class="fa-solid fa-circle-info"></i> Quem Nós Somos</h3>
+                        <p class="footer-desc">
+                            O Portal do Associado proporciona a melhor experiência em lazer, desporto e eventos para si e para a sua família.
+                        </p>
+                        <div class="info-details">
+                            <p><i class="fa-solid fa-calendar-check"></i> <strong>Operando desde:</strong> 1998</p>
+                            <p><i class="fa-solid fa-location-dot"></i> <strong>Endereço:</strong> Euzébio de Queiroz, 1000 - Ponta Grossa - PR</p>
+                            <p><i class="fa-solid fa-comment-dots"></i> <strong>Contato:</strong> (42) 99999-8888</p>
+                            <p><i class="fa-solid fa-envelope"></i> <strong>E-mail:</strong> suporte@proclube.com.br</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-map">
+                        <h3><i class="fa-solid fa-map-location-dot"></i> Localização</h3>
+                        <div class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14451.890404310043!2d-50.116448282617185!3d-25.102788799999992!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e81b7b7a31b66d%3A0x2ad4b8518b2e7a42!2sAABB%20PONTA%20Grossa!5e0!3m2!1spt-BR!2sbr!4v1789850328565!5m2!1spt-BR!2sbr" 
+                                width="100%" 
+                                height="200" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-credits">
+                    <p>Desenvolvido por: <strong>Francisco Grokoviski</strong>, <strong>Guilherme Alves Ribeiro</strong> e <strong>Peterson de Lara</strong></p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ==================================================
+             TELA DE AGENDAMENTO
+        ================================================== -->
+        <section id="tela-agendamento" class="tela-agendamento hidden">
+
+            <!-- BOTÃO VOLTAR NO CANTO SUPERIOR ESQUERDO (FORA DOS BLOCOS) -->
+            <div class="agendamento-topo">
+                <button
+                    type="button"
+                    id="btn-voltar-principal"
+                    class="reserva-btn-voltar"
+                >
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao Menu
+                </button>
+            </div>
+
+            <div class="agendamento-grid-3">
+                <!-- BLOCO 1: FOTO E INFORMAÇÕES DO ESPAÇO -->
+                <div class="reserva-card reserva-local">
+                    <h2>Espaço selecionado</h2>
+
+                    <div class="reserva-carrossel">
+                        <img
+                            id="reserva-espaco-img"
+                            src=""
+                            alt="Imagem do espaço selecionado"
+                            class="reserva-espaco-imagem"
+                        >
+
+                        <span id="carrossel-contador" class="carrossel-contador hidden">1/1</span>
+
+                        <button
+                            type="button"
+                            id="btn-foto-anterior"
+                            class="carrossel-seta carrossel-seta-esq hidden"
+                            aria-label="Foto anterior"
+                        >
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btn-foto-proxima"
+                            class="carrossel-seta carrossel-seta-dir hidden"
+                            aria-label="Próxima foto"
+                        >
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <div id="carrossel-indicadores" class="carrossel-indicadores hidden"></div>
+                    </div>
+
+                    <div class="reserva-informacoes">
+                        <h3 id="reserva-espaco-titulo">
+                            Nome do espaço
+                        </h3>
+
+                        <p>
+                            <strong>Capacidade:</strong>
+                            <span id="reserva-espaco-capacidade">-</span> pessoas
+                        </p>
+
+                        <p>
+                            <strong>Horário de funcionamento:</strong>
+                            <span id="reserva-espaco-horario">--:-- às --:--</span>
+                        </p>
+
+                        <div class="reserva-descricao">
+                            <strong>Descrição:</strong>
+                            <p id="reserva-espaco-descricao">
+                                Descrição do espaço.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOCO 2: SOLICITAÇÃO DE RESERVA -->
+                <div class="reserva-card reserva-formulario">
+                    <h2>Solicitar reserva</h2>
+
+                    <form id="form-reserva">
+                        <div class="reserva-valor">
+                            <span>Valor da reserva</span>
+                            <strong id="espaco-valor-display">
+                                R$ 0,00
+                            </strong>
+                        </div>
+
+                        <div class="reserva-campo">
+                            <label for="data">
+                                Data da reserva
+                            </label>
+                            <input
+                                type="date"
+                                id="data"
+                                name="data"
+                                required
+                            >
+                        </div>
+
+                        <div class="reserva-campo">
+                            <label for="hora-inicio">
+                                Horário de início
+                            </label>
+                            <input
+                                type="time"
+                                id="hora-inicio"
+                                name="hora-inicio"
+                                required
+                            >
+                        </div>
+
+                        <div class="reserva-campo">
+                            <label for="hora-fim">
+                                Horário de término
+                            </label>
+                            <input
+                                type="time"
+                                id="hora-fim"
+                                name="hora-fim"
+                                required
+                            >
+                        </div>
+
+                        <p class="reserva-aviso">
+                            Confira a data e os horários antes de enviar
+                            sua solicitação.
+                        </p>
+
+                        <button
+                            type="submit"
+                            class="reserva-btn-enviar"
+                        >
+                            Solicitar Reserva
+                        </button>
+                    </form>
+                </div>
+
+                <!-- BLOCO 3: CALENDÁRIO -->
+                <div class="reserva-card reserva-calendario-card">
+                    <h2>Disponibilidade</h2>
+
+                    <p class="calendario-subtitulo">
+                        Consulte os dias com maior ocupação deste espaço.
+                    </p>
+
+                    <div
+                        id="reserva-calendario"
+                        class="reserva-calendario"
+                        aria-label="Calendário de disponibilidade"
+                    >
+                        <!-- O JavaScript gera o calendário aqui. -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MODAL EVENTO (COM BOTÃO "X" VISÍVEL FORA DA IMAGEM) -->
+        <div id="modal-evento" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-top-bar">
+                    <span class="modal-top-label">Detalhes do Evento</span>
+                    <button type="button" class="close-modal" onclick="fecharModalEvento()" aria-label="Fechar janela">&times;</button>
+                </div>
+
+                <img id="modal-img" src="" alt="Imagem do Evento" class="modal-img">
+                <h2 id="modal-titulo"></h2>
+
+                <div class="modal-info-grid">
+                    <div class="modal-info-item">
+                        <i class="fa-solid fa-tags"></i> <strong>Categoria:</strong>
+                        <span id="modal-categoria"></span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fa-solid fa-calendar"></i> <strong>Data:</strong>
+                        <span id="modal-data"></span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fa-solid fa-users"></i> <strong>Faixa Etária:</strong>
+                        <span id="modal-faixa"></span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fa-solid fa-ticket"></i> <strong>Valor:</strong>
+                        <span id="modal-valor"></span>
+                    </div>
+                </div>
+
+                <h3>Descrição do Evento</h3>
+                <p id="modal-descricao" class="modal-descricao"></p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="javascript/socio.mjs"></script>
+</body>
+</html>
