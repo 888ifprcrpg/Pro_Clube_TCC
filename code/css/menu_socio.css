@@ -1,0 +1,966 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================================================== */
+/* BACKGROUND COM FOTO PERSONALIZADA DA TELA MENU SÓCIO */
+/* ================================================== */
+body {
+    background-image: 
+        linear-gradient(rgba(11, 15, 23, 0.90), rgba(11, 15, 23, 0.90)), 
+        url('../img/maxim-berg-RP1ny6ItgAM-unsplash.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* ================================================== */
+/* BARRA SUPERIOR (HEADER)                            */
+/* ================================================== */
+header {
+    background-color: #121824;
+    padding: 28px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon-box {
+    width: 44px;
+    height: 44px;
+    background: rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #38bdf8;
+    font-size: 22px;
+}
+
+.brand-title {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.btn-profile {
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn-profile:hover {
+    background-color: #0284c7;
+    transform: translateY(-1px);
+}
+
+/* ================================================== */
+/* CONTEÚDO PRINCIPAL E SEÇÕES                        */
+/* ================================================== */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.section-layer-spaces,
+.section-layer-events {
+    background: #121824;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: #f97316;
+}
+
+.status-indicator {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ================================================== */
+/* GRADE DE CARDS E LIMITAÇÃO RÍGIDA DE IMAGENS       */
+/* ================================================== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.loading-state {
+    color: #64748b;
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background-color: #0b0f17;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    transform: translateY(-2px);
+}
+
+.card-img {
+    width: 100% !important;
+    height: 180px !important;
+    max-height: 180px !important;
+    object-fit: cover !important;
+    display: block !important;
+    background-color: #1e293b;
+}
+
+.card-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.card-info {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.card-btn {
+    margin-top: auto;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.card-btn:hover {
+    background-color: #059669;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================================================== */
+/* TELA DE AGENDAMENTO                                */
+/* ================================================== */
+.tela-agendamento {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 10px 0 25px;
+    box-sizing: border-box;
+}
+
+/* Barra superior com botão azul no canto esquerdo */
+.agendamento-topo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.reserva-btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.reserva-btn-voltar:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Grade de 3 colunas da tela de reserva */
+.agendamento-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+/* ================================================== */
+/* CARTÕES PRINCIPAIS (TEMA ESCURO PADRÃO)            */
+/* ================================================== */
+.reserva-card {
+    min-width: 0;
+    min-height: 530px;
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #121824;
+    color: #f8fafc;
+
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+}
+
+.reserva-card h2 {
+    margin: 0 0 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* ================================================== */
+/* BLOCO 1 - FOTO E INFORMAÇÕES                       */
+/* ================================================== */
+.reserva-espaco-imagem {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ================================================== */
+/* CARROSSEL DE FOTOS DO ESPAÇO (ESTILO INSTAGRAM)    */
+/* ================================================== */
+.reserva-carrossel {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #0b0f17;
+}
+
+.reserva-carrossel .reserva-espaco-imagem {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: cover;
+    display: block;
+}
+
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    z-index: 2;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.carrossel-seta:hover {
+    background: rgba(37, 99, 235, 0.92);
+    transform: translateY(-50%) scale(1.06);
+}
+
+.carrossel-seta-esq {
+    left: 10px;
+}
+
+.carrossel-seta-dir {
+    right: 10px;
+}
+
+.carrossel-contador {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #f8fafc;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.carrossel-indicadores {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 2;
+}
+
+.carrossel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carrossel-dot.ativo {
+    background: #38bdf8;
+    transform: scale(1.25);
+}
+
+@media (max-width: 950px) {
+    .reserva-carrossel {
+        height: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .reserva-carrossel {
+        height: 210px;
+    }
+}
+
+.reserva-informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reserva-informacoes h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.reserva-informacoes p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.reserva-informacoes strong {
+    color: #38bdf8;
+}
+
+.reserva-descricao {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.reserva-descricao p {
+    margin-top: 6px;
+    color: #94a3b8;
+}
+
+/* ================================================== */
+/* BLOCO 2 - FORMULÁRIO                               */
+/* ================================================== */
+.reserva-formulario form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 18px;
+}
+
+.reserva-valor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: #0b0f17;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.reserva-valor span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.reserva-valor strong {
+    font-size: 1.5rem;
+    color: #38bdf8;
+}
+
+.reserva-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.reserva-campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.reserva-campo input {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+
+    background: #0b0f17;
+    color: #f8fafc;
+    color-scheme: dark;
+
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+.reserva-campo input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.reserva-aviso {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.reserva-btn-enviar {
+    width: 100%;
+    margin-top: auto;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reserva-btn-enviar:hover {
+    background: #1d4ed8;
+}
+
+.reserva-btn-enviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ================================================== */
+/* BLOCO 3 - CALENDÁRIO (TEMA ESCURO)                 */
+/* ================================================== */
+.reserva-calendario-card {
+    overflow: hidden;
+}
+
+.calendario-subtitulo {
+    margin: -8px 0 18px;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.reserva-calendario {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.reserva-calendario-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.reserva-calendario-mes {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: #f8fafc;
+}
+
+.reserva-calendario-navegacao {
+    display: flex;
+    gap: 7px;
+}
+
+.reserva-calendario-navegacao button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+
+    background: #0b0f17;
+    color: #f8fafc;
+
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reserva-calendario-navegacao button:hover {
+    background: #1e293b;
+}
+
+.reserva-calendario-grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.reserva-calendario-dia-semana {
+    padding: 7px 0;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.reserva-calendario-vazio {
+    min-height: 38px;
+}
+
+/* Dias normais do calendário */
+.reserva-calendario-dia {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 4px 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+
+    background: #1e293b;
+    color: #f8fafc;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reserva-calendario-dia:hover {
+    border-color: #38bdf8;
+    background: #334155;
+}
+
+/* Dia atual */
+.reserva-calendario-dia.hoje {
+    border-color: #38bdf8;
+    font-weight: 800;
+}
+
+/* Dias escuros com pelo menos 16 horas reservadas */
+.reserva-calendario-dia.reservado {
+    background: #070a10;
+    color: #475569;
+    border-color: rgba(255, 255, 255, 0.04);
+    font-weight: 700;
+}
+
+.reserva-calendario-dia.reservado:hover {
+    background: #0b0f17;
+    color: #64748b;
+}
+
+/* Dia selecionado */
+.reserva-calendario-dia.selecionado {
+    border: 2px solid #38bdf8;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.reserva-calendario-dia.reservado.selecionado {
+    border: 2px solid #38bdf8;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+/* Legenda */
+.reserva-calendario-legenda {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 20px;
+    padding: 12px;
+
+    background: #0b0f17;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+
+    color: #cbd5e1;
+    font-size: 0.77rem;
+    line-height: 1.4;
+}
+
+.reserva-calendario-legenda-cor {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background: #070a10;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+.reserva-calendario-ajuda {
+    margin-top: 14px;
+    color: #94a3b8;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+/* ================================================== */
+/* RESPONSIVIDADE DA TELA DE AGENDAMENTO              */
+/* ================================================== */
+@media (max-width: 950px) {
+    .agendamento-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-card {
+        min-height: auto;
+    }
+
+    .reserva-espaco-imagem {
+        height: 280px;
+    }
+
+    .reserva-btn-enviar {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tela-agendamento {
+        padding: 12px 0;
+    }
+
+    .reserva-card {
+        padding: 16px;
+    }
+
+    .reserva-espaco-imagem {
+        height: 210px;
+    }
+
+    .reserva-calendario-grade {
+        gap: 3px;
+    }
+
+    .reserva-calendario-dia {
+        min-height: 34px;
+        font-size: 0.78rem;
+    }
+}
+
+/* ================================================== */
+/* MODAL DE EVENTOS (BOTÃO "X" VISÍVEL FORA DA IMAGEM)*/
+/* ================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 15, 23, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    background: #121824;
+    color: #fff;
+    border-radius: 12px;
+    max-width: 520px;
+    width: 100%;
+    padding: 20px 24px 24px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-top-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.close-modal {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.close-modal:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+.modal-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+.modal-content h2 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.modal-content h3 {
+    font-size: 14px;
+    color: #38bdf8;
+    margin-bottom: 6px;
+}
+
+.modal-descricao {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #0b0f17;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.modal-info-item {
+    color: #cbd5e1;
+}
+
+.modal-info-item strong {
+    color: #38bdf8;
+}
+
+/* ================================================== */
+/* RODAPÉ                                             */
+/* ================================================== */
+.footer-container {
+    background-color: #121824;
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-info h3,
+.footer-map h3 {
+    font-size: 15px;
+    color: #38bdf8;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-desc {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.info-details p {
+    margin: 6px 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.info-details i {
+    color: #38bdf8;
+    width: 18px;
+}
+
+.map-container {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.footer-credits {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    header {
+        padding: 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}

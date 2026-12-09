@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProClube+ | Control Center Login</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <!-- TÍTULO AVULSO CENTRALIZADO FORA E ACIMA DA CAIXA -->
+        <h1 class="welcome-title">
+            BEM-VINDO AO PROCLUBE+
+        </h1>
+
+        <main class="box">
+            <form id="loginForm">
+                 <div class="brand-header">
+                    <div class="brand-badge">
+                        <i class="bx bxs-shield-alt-2"></i>
+                        <span>PROCLUBE+</span>
+                    </div>
+                    <h2>Acesso ao Sistema</h2>
+                    <p class="sub-title">Plataforma de Gestão e Operação de Clubes</p>
+                 </div>
+                 
+                 <div class="input-box">
+                    <input id="usuario" placeholder="E-mail corporativo ou de sócio" type="email" required autocomplete="off">
+                    <i class="bx bxs-envelope"></i>
+                 </div>
+
+                 <div class="input-box">
+                    <input id="senha" placeholder="Palavra-passe" type="password" required>
+                    <i class="bx bxs-lock-alt"></i>
+                 </div>
+                 
+                 <!-- LINKS DE ESQUECI A SENHA E REGISTRO VIA WHATSAPP -->
+                 <div class="check-box" style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 24px; font-size: 12px;">
+                    <a href="#" id="linkEsqueciSenha">Esqueci minha senha</a>
+                    <a href="https://wa.me/5542999982732?text=Ol%C3%A1%2C%20gostaria%20de%20me%20registrar%20no%20ProClube%2B" target="_blank" id="linkRegistrar" style="color: #4ade80; font-weight: 600;">Quer se registrar? Clique aqui!</a>
+                 </div>
+
+                 <button type="submit" class="login-button">
+                    <span>Iniciar Sessão</span>
+                    <i class="bx bx-right-arrow-alt"></i>
+                 </button>
+            </form>
+        </main>
+    </div>
+
+    <script type="module" src="javascript/script.mjs"></script>
+</body>
+</html>
